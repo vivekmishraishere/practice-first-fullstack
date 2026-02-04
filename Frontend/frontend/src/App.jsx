@@ -7,37 +7,40 @@ const App = () => {
   ]);
 
 function fetchNotes() {
-  axios.get("http://localhost:3000/api/notes")
-  .then((res)=>{
-    console.log("Data Fetched", res.data.notes)
-    setdata(res.data.notes)
-  })
+  axios
+    .get("https://practice-first-fullstack.onrender.com/api/notes")
+    .then((res) => {
+      console.log("Data Fetched", res.data.notes);
+      setdata(res.data.notes);
+    });
 }
 
 function handleSubmit(e){
   e.preventDefault()
   const { Title, Description } = e.target.elements;
   
-  axios.post("http://localhost:3000/api/notes", {
-    title: Title.value,
-    description: Description.value
-  })
-  .then((res)=>{
-    console.log(res.data)
-    fetchNotes()
-  })
+  axios
+    .post("https://practice-first-fullstack.onrender.com/api/notes", {
+      title: Title.value,
+      description: Description.value,
+    })
+    .then((res) => {
+      console.log(res.data);
+      fetchNotes();
+    });
 }
 
 function deleteNote(noteId){
   console.log("Delete Note Requested")
   console.log(noteId)
 
-  axios.delete('http://localhost:3000/api/notes/'+ noteId)
-  .then((res)=>{
-    console.log("Note Deleted")
-    console.log(res)
-    fetchNotes()
-  })
+  axios
+    .delete("https://practice-first-fullstack.onrender.com" + noteId)
+    .then((res) => {
+      console.log("Note Deleted");
+      console.log(res);
+      fetchNotes();
+    });
 }
 
   useEffect(() => {
